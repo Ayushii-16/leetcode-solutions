@@ -1,23 +1,25 @@
 class Solution {
 public:
-    vector<int> successfulPairs(vector<int>& spells, vector<int>& potions, long long success) {
-        vector<int>v;
-         sort(potions.begin(),potions.end());
-           int m = potions.size();
-         for(int i=0;i<spells.size();i++){
-            int l=0;
-            int h = m-1;
-            int ans = m;
-            while(l <= h){
-                int mid = l+(h-l)/2;
-                if((long long)spells[i]*potions[mid]>= success){
-                  ans = mid;
-                  h = mid-1;
-                }
-                else l = mid+1;
+    vector<int> successfulPairs(vector<int>& spells, vector<int>& potions,
+                                long long success) {
+        sort(potions.begin(), potions.end());
+        vector<int> v(spells.size());
+        int n = potions.size();
+        for (int i = 0; i < spells.size(); i++) {
+            int l = 0;
+            int h = n - 1;
+            int ans = 0;
+            while (l <= h) {
+                int mid = l + (h - l) / 2;
+                long long p = 1LL * potions[mid] * spells[i];
+                if (p >= success) {
+                    ans = max(ans, n - mid);
+                    h = mid - 1;
+                } else
+                    l = mid + 1;
             }
-            v.push_back(m-ans);
-         }
-     return v;
+            v[i] = ans;
+        }
+        return v;
     }
 };

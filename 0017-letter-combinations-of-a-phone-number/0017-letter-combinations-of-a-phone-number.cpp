@@ -1,37 +1,28 @@
 class Solution {
 public:
-
-    void solve(string digits,int i,vector<string>key,string curr,vector<string>&res){
-        if(i == digits.size()){
-            res.push_back(curr);
+    void solve(string digits, string curr, vector<string>& ans,
+               vector<string> key, int i) {
+        if (i == digits.size()) {
+            ans.push_back(curr);
             return;
         }
-        int in = digits[i] - '0';
-        string ch = key[in];
 
-        for(int j = 0; j < ch.length();j++){
-            curr.push_back(ch[j]);
-            solve(digits,i+1,key,curr,res);
+        int d = digits[i] - '0';
+        string s = key[d];
+        for (int j = 0; j < s.length(); j++) {
+            curr.push_back(s[j]);
+            solve(digits, curr, ans, key, i + 1);
             curr.pop_back();
         }
-
     }
 
     vector<string> letterCombinations(string digits) {
-
-         vector<string> key = {
-        "",     "",     "abc",  "def", 
-        "ghi",  "jkl",  "mno",  "pqrs", 
-        "tuv",  "wxyz"
-    };  
-    
-        vector<string>res;
+        vector<string> key = {"",    "",    "abc",  "def", "ghi",
+                              "jkl", "mno", "pqrs", "tuv", "wxyz"};
         string curr = "";
-
+        vector<string> ans;
         if(digits.empty()) return {};
-
-     solve(digits,0,key,curr,res);
-     return res;
-
+        solve(digits, curr, ans, key, 0);
+        return ans;
     }
 };

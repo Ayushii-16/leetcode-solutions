@@ -1,7 +1,7 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        map<string, int> m;
+        unordered_map<string, int> m;
         int count = 0;
         for (auto i : arr)
             m[i]++;

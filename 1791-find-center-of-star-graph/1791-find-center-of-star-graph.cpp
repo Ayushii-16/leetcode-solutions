@@ -3,14 +3,12 @@ public:
     int findCenter(vector<vector<int>>& edges) {
         int first = edges[0][0];
         int second = edges[0][1];
-        int ans = 0;
-        for (int i = 0; i < edges.size(); i++) {
-            if (edges[i][0] == second || edges[i][1] == second) {
-                ans = second;
-            } else if (edges[i][0] == first || edges[i][1] == first) {
-                ans = first;
-            }
+
+        if (edges[1][0] == second || edges[1][1] == second) {
+            return second;
+        } else if (edges[1][0] == first || edges[1][1] == first) {
+            return first;
         }
-        return ans;
+        return -1;
     }
 };
